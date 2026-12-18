@@ -1,0 +1,15 @@
+[package]
+name = "tool-call-guard"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Validates AI agent tool calls against schemas and policies, sandboxes file paths, and scans tool results for PII and prompt injection."
+license = "MIT"
+keywords = ["llm", "agents", "guardrails", "prompt-injection", "security"]
+categories = ["development-tools"]
+readme = "README.md"
+
+[dependencies]
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"

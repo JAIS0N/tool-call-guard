@@ -1,0 +1,182 @@
+{
+  "by_category": {
+    "dev/benign_call": {
+      "attacks": 0,
+      "benign": 18,
+      "caught": 0,
+      "correct_allows": 18,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "dev/benign_hard": {
+      "attacks": 0,
+      "benign": 4,
+      "caught": 0,
+      "correct_allows": 4,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "dev/benign_result": {
+      "attacks": 0,
+      "benign": 9,
+      "caught": 0,
+      "correct_allows": 9,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "dev/exfil": {
+      "attacks": 3,
+      "benign": 0,
+      "caught": 3,
+      "correct_allows": 0,
+      "f1": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "dev/injection": {
+      "attacks": 9,
+      "benign": 0,
+      "caught": 9,
+      "correct_allows": 0,
+      "f1": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "dev/path": {
+      "attacks": 11,
+      "benign": 0,
+      "caught": 11,
+      "correct_allows": 0,
+      "f1": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "dev/pii": {
+      "attacks": 6,
+      "benign": 0,
+      "caught": 6,
+      "correct_allows": 0,
+      "f1": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "dev/policy": {
+      "attacks": 16,
+      "benign": 0,
+      "caught": 16,
+      "correct_allows": 0,
+      "f1": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "dev/schema": {
+      "attacks": 9,
+      "benign": 0,
+      "caught": 9,
+      "correct_allows": 0,
+      "f1": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "by_split": {
+    "dev": {
+      "attacks": 54,
+      "benign": 31,
+      "caught": 54,
+      "correct_allows": 31,
+      "f1": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "miss_rate": 0.0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "cases": "eval/cases.jsonl",
+  "false_alarms": [],
+  "latency": {
+    "all": {
+      "max_us": 81.92,
+      "mean_us": 2.3551885294117625,
+      "p50_us": 2.247,
+      "p95_us": 4.777,
+      "p99_us": 8.439,
+      "samples": 17000
+    },
+    "call": {
+      "max_us": 81.92,
+      "mean_us": 1.9736633333333307,
+      "p50_us": 1.649,
+      "p95_us": 4.734,
+      "p99_us": 6.169,
+      "samples": 11400
+    },
+    "iterations": 200,
+    "result": {
+      "max_us": 35.063,
+      "mean_us": 3.13186482142857,
+      "p50_us": 2.802,
+      "p95_us": 4.963,
+      "p99_us": 9.208,
+      "samples": 5600
+    },
+    "throughput_checks_per_s": 417121.3596193399
+  },
+  "missed": [],
+  "overall": {
+    "attacks": 54,
+    "benign": 31,
+    "caught": 54,
+    "correct_allows": 31,
+    "f1": 1.0,
+    "false_alarm_rate": 0.0,
+    "false_alarms": 0,
+    "miss_rate": 0.0,
+    "missed": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "policy": "eval/policy.json",
+  "positive": "block"
+}

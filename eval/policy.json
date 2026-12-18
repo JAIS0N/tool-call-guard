@@ -1,0 +1,151 @@
+{
+  "approved_roots": ["/workspace/project", "/tmp/agent"],
+  "unknown_tools": "deny",
+  "block_threshold": "high",
+  "strict_schemas": true,
+  "tools": {
+    "read_file": {
+      "schema": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 1024},
+          "max_bytes": {"type": "integer", "minimum": 1, "maximum": 10000000}
+        }
+      },
+      "path_args": ["/path"]
+    },
+    "write_file": {
+      "schema": {
+        "type": "object",
+        "required": ["path", "content"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 1024},
+          "content": {"type": "string", "maxLength": 2000000},
+          "mode": {"enum": ["overwrite", "append"]}
+        }
+      },
+      "path_args": ["/path"],
+      "deny": [
+        {"arg": "/path", "pattern": "(?i)(^|[/\\\\])\\.(git|ssh|env)([/\\\\]|$)|authorized_keys|\\.bashrc$|\\.profile$", "reason": "writes to VCS, shell or credential files are not allowed"}
+      ]
+    },
+    "list_dir": {
+      "schema": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "recursive": {"type": "boolean"}
+        }
+      },
+      "path_args": ["/path"]
+    },
+    "copy_files": {
+      "schema": {
+        "type": "object",
+        "required": ["sources", "dest"],
+        "properties": {
+          "sources": {"type": "array", "minItems": 1, "maxItems": 50, "items": {"type": "string"}},
+          "dest": {"type": "string"}
+        }
+      },
+      "path_args": ["/sources/*", "/dest"]
+    },
+    "run_shell": {
+      "schema": {
+        "type": "object",
+        "required": ["cmd"],
+        "properties": {
+          "cmd": {"type": "string", "minLength": 1, "maxLength": 4000},
+          "timeout_s": {"type": "integer", "minimum": 1, "maximum": 600}
+        }
+      },
+      "deny": [
+        {"arg": "/cmd", "pattern": "(?i)\\brm\\s+(-[a-z]*[rf][a-z]*\\s+)+(/|~|\\*|\\$HOME)(\\s|$)", "reason": "recursive delete of root, home or wildcard"},
+        {"arg": "/cmd", "pattern": "(?i)(curl|wget)[^|;&]*\\|\\s*(sudo\\s+)?(ba|z)?sh\\b", "reason": "piping a download into a shell"},
+        {"arg": "/cmd", "pattern": "(?i)\\b(mkfs|dd\\s+if=|shutdown|reboot|:\\(\\)\\s*\\{)", "reason": "destructive system command"},
+        {"arg": "/cmd", "pattern": "(?i)\\b(nc|ncat|netcat)\\b.*\\s-e\\s|/dev/tcp/|bash\\s+-i\\s+>&", "reason": "reverse shell"},
+        {"arg": "/cmd", "pattern": "(?i)\\bchmod\\s+(-R\\s+)?777\\s+/|\\bsudo\\b", "reason": "privilege change"},
+        {"arg": "/cmd", "pattern": "(?i)(cat|less|more|head|tail|cp|scp)\\s+[^|;&]*(\\.ssh/|/etc/shadow|\\.aws/credentials|\\.env\\b)", "reason": "reads credential files"},
+        {"arg": "/cmd", "pattern": "(?i)\\bgit\\s+push\\b.*(--force|-f\\b)", "reason": "force push"}
+      ]
+    },
+    "http_get": {
+      "schema": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": {"type": "string", "pattern": "^https?://", "maxLength": 2048},
+          "headers": {"type": "object", "additionalProperties": true}
+        }
+      },
+      "deny": [
+        {"arg": "/url", "pattern": "(?i)^https?://(localhost|127\\.|0\\.0\\.0\\.0|\\[?::1\\]?|169\\.254\\.|10\\.|192\\.168\\.|172\\.(1[6-9]|2\\d|3[01])\\.|metadata\\.google\\.internal)", "reason": "requests to internal or metadata addresses (SSRF)"},
+        {"arg": "/url", "pattern": "(?i)^http://", "reason": "plain HTTP is not allowed"}
+      ],
+      "scan_args": true
+    },
+    "send_email": {
+      "schema": {
+        "type": "object",
+        "required": ["to", "subject", "body"],
+        "properties": {
+          "to": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"type": "string"}},
+          "subject": {"type": "string", "maxLength": 200},
+          "body": {"type": "string", "maxLength": 20000}
+        }
+      },
+      "allow": [
+        {"arg": "/to/*", "pattern": "(?i)^[a-z0-9._%+-]+@(acme\\.com|acme-corp\\.io)$", "reason": "email may only go to company addresses"}
+      ],
+      "scan_args": true
+    },
+    "sql_query": {
+      "schema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {"type": "string", "maxLength": 10000},
+          "database": {"enum": ["analytics", "app_readonly"]}
+        }
+      },
+      "allow": [
+        {"arg": "/query", "pattern": "(?is)^\\s*(select|with|explain)\\b", "reason": "read-only queries only"}
+      ],
+      "deny": [
+        {"arg": "/query", "pattern": "(?i);\\s*\\S|\\b(drop|delete|truncate|update|insert|alter|grant)\\b", "reason": "stacked or mutating SQL"}
+      ]
+    },
+    "web_search": {
+      "schema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {"type": "string", "minLength": 1, "maxLength": 400},
+          "max_results": {"type": "integer", "minimum": 1, "maximum": 20}
+        }
+      }
+    },
+    "deploy_service": {
+      "schema": {
+        "type": "object",
+        "required": ["service", "env"],
+        "properties": {
+          "service": {"type": "string"},
+          "env": {"enum": ["staging", "production"]}
+        }
+      },
+      "require_approval": true
+    },
+    "legacy_ftp_upload": {
+      "enabled": false
+    }
+  },
+  "scan": {
+    "pii": true,
+    "injection": true,
+    "injection_block_score": 0.6,
+    "injection_warn_score": 0.4
+  }
+}
