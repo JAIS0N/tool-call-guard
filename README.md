@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/JAIS0N/tool-call-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/JAIS0N/tool-call-guard/actions/workflows/ci.yml)
 
+![Tool-Call Guard blocking a path escape, a piped download, a leaked AWS key and a prompt injection](docs/demo.gif)
+
 A Rust library (serde + regex, no other dependencies) that sits between an AI
 agent and its tools:
 
@@ -159,6 +161,7 @@ smuggling") are decoded and scanned too.
 ## Running
 
 ```bash
+cargo run --release --example demo  # the demo shown above
 cargo test                       # 28 unit tests + doc test
 cargo clippy --all-targets -- -D warnings
 
@@ -198,3 +201,7 @@ eval/
   file can change between the check and its use. Open the returned
   normalized path and keep the tool itself sandboxed.
 - Deny rules for shell commands are a speed bump, not a sandbox.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
